@@ -57,6 +57,7 @@ class DashboardProvider with ChangeNotifier {
         '/clinics',
         queryParams: queryParams,
       );
+      print('clinic' + response.body);
       if (response.statusCode == 200) {
         final List data = jsonDecode(response.body);
         _availableClinics = data

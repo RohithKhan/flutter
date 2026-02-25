@@ -6,7 +6,7 @@ class AppColors {
   static const Color primaryDark = Color(0xFF004C40);
   static const Color background = Color(0xFFF5F7FA); // Clean off-white
   static const Color white = Colors.white;
-  static const Color black = Colors.black87;``
+  static const Color black = Colors.black87;
   static const Color textPrimary = Color(0xFF2D3142);
   static const Color textSecondary = Color(0xFF9094A6);
   static const Color success = Color(0xFF4CAF50);

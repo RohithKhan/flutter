@@ -45,7 +45,7 @@ class AuthProvider with ChangeNotifier {
     try {
       setMobileNumber(number);
       // NOTE: This endpoint wasn't specified in the API list. Assuming /patient/auth/request-otp exists
-      final response = await ApiService.postRequest('/auth/request-otp', {
+      final response = await ApiService.postRequest('/auth/send-otp', {
         'mobile': number,
       });
 
@@ -72,16 +72,20 @@ class AuthProvider with ChangeNotifier {
         'otp': otp,
       });
 
+      print(response.body);
+
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final token = data['token'];
+        final jsondata = jsonDecode(response.body);
+        final token = jsondata['data']['token'];
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('jwt_token', token);
 
+        final user = jsondata['data']['user'];
+
         _currentPatient = Patient(
-          id: data['patient']['id'] ?? 'P1001',
-          name: data['patient']['name'] ?? 'John Doe',
+          id: user['id'] ?? 'P1001',
+          name: user['name'] ?? 'John Doe',
           mobile: _mobileNumber!,
         );
 
